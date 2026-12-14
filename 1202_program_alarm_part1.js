@@ -7,42 +7,36 @@ const intCode = [
     107, 1, 107, 2, 111, 1, 111, 9, 0, 99, 2, 14, 0, 0,
 ];
 
-const add = (interpreter) => {
-    const { program, currentIndex } = interpreter;
-    const [op1, op2, target] = program.slice(
-        currentIndex + 1,
-        currentIndex + 4,
-    );
+const add = (memory) => {
+    const { program, address } = memory;
+    const [param1, param2, param3] = program.slice(address + 1, address + 4);
 
-    program[target] = program[op1] + program[op2];
-    interpreter.currentIndex += 4;
+    program[param3] = program[param1] + program[param2];
+    memory.address += 4;
 
-    return interpreter;
+    return memory;
 };
 
-const multiply = (interpreter) => {
-    const { program, currentIndex } = interpreter;
-    const [op1, op2, target] = program.slice(
-        currentIndex + 1,
-        currentIndex + 4,
-    );
+const multiply = (memory) => {
+    const { program, address } = memory;
+    const [param1, param2, param3] = program.slice(address + 1, address + 4);
 
-    program[target] = program[op1] * program[op2];
-    interpreter.currentIndex += 4;
+    program[param3] = program[param1] * program[param2];
+    memory.address += 4;
 
-    return interpreter;
+    return memory;
 };
 
-const halt = (interpreter) => {
-    return (interpreter.isHalt = true);
+const halt = (memory) => {
+    return (memory.isHalt = true);
 };
 
 const programAlarm = (intcode) => {
     const program = [...intcode];
 
-    const interpreter = {
+    const memory = {
         isHalt: false,
-        currentIndex: 0,
+        address: 0,
         program,
     };
 
@@ -52,18 +46,19 @@ const programAlarm = (intcode) => {
         99: halt,
     };
 
-    while (!interpreter.isHalt) {
-        while (!opcode[interpreter.program[interpreter.currentIndex]]) {
-            interpreter.currentIndex += 1;
+    while (!memory.isHalt) {
+        const instructionPointer = opcode[memory.program[memory.address]];
+        while (!instructionPointer) {
+            memory.address += 1;
         }
 
-        opcode[interpreter.program[interpreter.currentIndex]](interpreter);
+        opcode[memory.program[memory.address]](memory);
     }
 
-    return interpreter.program;
+    return memory.program;
 };
 
-console.log(programAlarm(intCode));
+// console.log(programAlarm(intCode));
 
 module.exports = {
     programAlarm,
