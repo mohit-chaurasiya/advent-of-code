@@ -1,6 +1,6 @@
 const assert = require("node:assert");
 const { describe, it } = require("node:test");
-const { programAlarm } = require("../1202_program_alarm_part1");
+const { programAlarm } = require("../day2/1202_program_alarm_part1");
 
 describe("1202 Program Alarm", () => {
     it("should return [2, 4, 4, 5, 99, 9801]", () => {

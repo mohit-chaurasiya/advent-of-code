@@ -1,7 +1,7 @@
 const assert = require("node:assert");
 const { describe, it } = require("node:test");
-const { sumOfFuelRequirement } = require("../01_day1");
-const { sumOfFuelRequirementSeparetly } = require("../02_day1");
+const { sumOfFuelRequirement } = require("../day1/01_day1");
+const { sumOfFuelRequirementSeparetly } = require("../day1/02_day1");
 
 describe("sumOfFuelRequirement", () => {
     it("should return 654", () => {
