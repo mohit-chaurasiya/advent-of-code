@@ -25,8 +25,6 @@ const sumOfFuelRequirementSeparetly = (modules) => {
     return fuelRequirement.reduce((acc, curr) => acc + curr, 0);
 };
 
-console.log(sumOfFuelRequirementSeparetly(modules));
-
 module.exports = {
     sumOfFuelRequirementSeparetly,
 };
