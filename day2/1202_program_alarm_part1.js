@@ -58,7 +58,7 @@ const programAlarm = (intcode) => {
     return memory.program;
 };
 
-// console.log(programAlarm(intCode));
+console.log(programAlarm(intCode));
 
 module.exports = {
     programAlarm,
